@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyBrowser | Official Website — Built by Ahmed Hossam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --py-blue: #306998;
+            --py-blue-light: #4B8BBE;
+            --py-yellow: #FFD43B;
+            --py-yellow-hover: #ffe066;
+
+            /* Dark Theme (Default) */
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-terminal: #090d16;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --syntax-keyword: #ff7b72;
+            --syntax-func: #d2a8ff;
+            --syntax-string: #a5d6ff;
+            --syntax-comment: #8b949e;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-terminal: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #cbd5e1;
+            --syntax-keyword: #cf222e;
+            --syntax-func: #8250df;
+            --syntax-string: #0a3069;
+            --syntax-comment: #6e7781;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        code, pre, .mono {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-secondary);
+            border-bottom: 2px solid var(--py-blue);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand {
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--py-yellow);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-brand span {
+            color: var(--py-blue-light);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Fira Code', monospace;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--py-yellow);
+        }
+
+        .theme-toggle {
+            background: var(--bg-primary);
+            border: 2px solid var(--py-blue);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--py-yellow);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+            padding: 2rem 0 4rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(48, 105, 152, 0.2);
+            border: 1px solid var(--py-blue-light);
+            color: var(--py-yellow);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 .highlight-blue { color: var(--py-blue-light); }
+        .hero h1 .highlight-yellow { color: var(--py-yellow); }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--py-yellow);
+            color: #0f172a;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--py-yellow-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--py-blue);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--py-yellow);
+            transform: translateY(-2px);
+        }
+
+        /* Python Code Window */
+        .code-window {
+            background-color: var(--bg-terminal);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .window-header {
+            background-color: var(--bg-secondary);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27c93f; }
+
+        .window-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .code-body {
+            padding: 1.5rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        .kw { color: var(--syntax-keyword); }
+        .fn { color: var(--syntax-func); }
+        .str { color: var(--syntax-string); }
+        .cm { color: var(--syntax-comment); }
+
+        /* Section Titles */
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.8rem;
+            color: var(--py-blue-light);
+        }
+
+        .section-header h2 span {
+            color: var(--py-yellow);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--py-blue);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .feature-card:hover {
+            border-top-color: var(--py-yellow);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--py-yellow);
+        }
+
+        [data-theme="light"] .feature-card h3 {
+            color: var(--py-blue);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            margin-bottom: 4rem;
+        }
+
+        .preview-frame {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--py-blue);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* Terminal Install Box */
+        .install-box {
+            background-color: var(--bg-terminal);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--py-yellow);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .install-box pre {
+            color: var(--text-primary);
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 2px solid var(--py-blue);
+            padding: 2rem 5%;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        footer a {
+            color: var(--py-yellow);
+            text-decoration: none;
+        }
+
+        [data-theme="light"] footer a {
+            color: var(--py-blue);
+            font-weight: 600;
+        }
+
+        @media (max-width: 850px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="nav-brand">🐍 Py<span>Browser</span></a>
+        <ul class="nav-links">
+            <li><a href="#features"># features</a></li>
+            <li><a href="#preview"># preview</a></li>
+            <li><a href="#run_from_source"># run_from_source</a></li>
+            <li><a href="#developer"># developer</a></li>
+        </ul>
+        <button id="themeToggle" class="theme-toggle" type="button">🌙 Dark</button>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <span class="badge">v2.0.0 Latest Release • Open Source</span>
+                <h1>Browse the Web with <span class="highlight-blue">Python</span> <span class="highlight-yellow">Power</span>.</h1>
+                <p><strong>PyBrowser</strong> is a fast, lightweight, and privacy-focused open-source web browser built in Python with PyQt6-WebEngine.</p>
+                <div class="cta-group">
+                    <a href="#run_from_source" class="btn btn-primary">⬇ Get v2.0.0</a>
+                    <a href="#developer" class="btn btn-secondary">&lt;/&gt; About &amp; Source</a>
+                </div>
+            </div>
+
+            <div class="code-window">
+                <div class="window-header">
+                    <div class="dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="window-title">pybrowser_info.py</span>
+                </div>
+                <pre class="code-body"><span class="kw">class</span> <span class="fn">PyBrowser</span>:
+    version = <span class="str">"2.0.0"</span>
+    engine = <span class="str">"Chromium (PyQt6-WebEngine)"</span>
+    license = <span class="str">"MIT Open Source"</span>
+    features = [
+        <span class="str">"User Accounts &amp; Email Verification"</span>,
+        <span class="str">"7 Built-in Search Engines"</span>,
+        <span class="str">"Bookmarks Bar &amp; LocalStorage"</span>,
+        <span class="str">"Dark &amp; Light Python Themes"</span>
+    ]
+
+    <span class="kw">def</span> <span class="fn">author</span>(self):
+        <span class="kw">return</span> <span class="str">"Ahmed Hossam (@ahmed013python)"</span></pre>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="section-header">
+                <h2>def <span>Features</span>():</h2>
+            </div>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>User Accounts &amp; Auth</h3>
+                    <p>Sign up or log in with SHA-256 salted password hashing and 6-digit email verification. Each user gets isolated storage.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>7 Search Engines</h3>
+                    <p>Switch seamlessly between DuckDuckGo, Google, Bing, Brave, Yandex, Yahoo, and Baidu from the built-in Settings tab.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Bookmarks &amp; Storage</h3>
+                    <p>One-click bookmarking bar with persistent LocalStorage and cookies so your sessions stay saved across restarts.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Security-First Defaults</h3>
+                    <p>Automatically upgrades URLs to HTTPS, blocks mixed insecure content, and disables legacy plugins.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="preview" class="preview-section">
+            <div class="section-header">
+                <h2>def <span>preview_ui</span>():</h2>
+            </div>
+            <div class="preview-frame">
+                <p class="mono">PyBrowser v2.0.0 Desktop UI Preview — Add a screenshot image here when ready.</p>
+            </div>
+        </section>
+
+        <section id="run_from_source">
+            <div class="section-header">
+                <h2># <span>Run From Source</span></h2>
+            </div>
+            <div class="install-box">
+                <pre><span class="cm"># 1. Clone the repository</span>
+git clone &lt;repository-url&gt;
+cd PyBrowser
+
+<span class="cm"># 2. Install dependencies</span>
+pip install PyQt6 PyQt6-WebEngine
+
+<span class="cm"># 3. Launch PyBrowser</span>
+python pybrowser.py</pre>
+            </div>
+        </section>
+    </main>
+
+    <footer id="developer">
+        <p>if __name__ == "__main__": Built with 🐍 by Ahmed Hossam</p>
+        <p>MIT License © 2026</p>
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById('themeToggle');
+        const htmlEl = document.documentElement;
+
+        function setTheme(theme) {
+            htmlEl.setAttribute('data-theme', theme);
+            localStorage.setItem('pybrowser_site_theme', theme);
+            toggleBtn.textContent = theme === 'dark' ? '🌙 Dark' : '☀ Light';
+        }
+
+        const savedTheme = localStorage.getItem('pybrowser_site_theme') || 'dark';
+        setTheme(savedTheme);
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlEl.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+    </script>
+</body>
+</html>
